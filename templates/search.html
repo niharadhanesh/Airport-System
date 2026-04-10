@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Find Node Distance</h2>
+
+
+
+<form method="POST">
+    {% csrf_token %}
+
+    Direction :
+    <select name="direction">
+        <option value="left">Left</option>
+        <option value="right">Right</option>
+    </select><br><br>
+
+    Enter Nth Node:
+    <input type="text" name="value"><br><br>
+
+    <button type="submit">Search</button>
+</form>
+
+{% if result_node and distance is not None %}
+    <h3>Node: {{ result_node.name }}</h3>
+    <h3>Distance from A: {{ distance }} km</h3>
+{% elif request.method == "POST" %}
+    <h3>No Result Found</h3>
+{% endif %}
+
+{% endblock %}

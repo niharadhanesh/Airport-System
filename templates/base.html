@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AirRoute System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        nav {
+            margin-bottom: 15px;
+        }
+
+        nav a {
+            margin-right: 15px;
+            text-decoration: none;
+            color: black;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Airport Path System</h1>
+
+    <nav>
+        <a href="{% url 'add_route' %}">Add Route</a>
+        <a href="{% url 'search_node' %}">Nth Node</a>
+        <a href="{% url 'longest_path' %}">Longest Path</a>
+        <a href="{% url 'shortest_path' %}">Shortest Path</a>
+    </nav>
+
+    <hr>
+
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</body>
+</html>

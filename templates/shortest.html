@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Shortest Path Between Airports</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Start:</label>
+    <input type="text" name="start"><br><br>
+
+    <label>End:</label>
+    <input type="text" name="end"><br><br>
+
+    <button type="submit">Find</button>
+</form>
+
+{% if result %}
+    <h3>Shortest Distance: {{ result }} km</h3>
+{% elif result == None and request.method == "POST" %}
+    <h3>No Path Found</h3>
+{% endif %}
+
+{% endblock %}
